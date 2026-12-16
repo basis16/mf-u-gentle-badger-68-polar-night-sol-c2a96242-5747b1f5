@@ -26,7 +26,11 @@ slippage. The stop distances (2.8% from cost, 3.2% trailing) sit near
 three hourly sigmas for this universe, and re-entry demands a clear
 +1.5% momentum score, so ordinary noise neither exits nor re-enters a
 position. Parameters are few and round on purpose; nothing is fitted
-to the dev window's exact path.
+to the dev window's exact path. Note the stops are decision rules, not
+price guarantees: an exit decided on one bar fills at the next bar's
+open, so a gap between bars can make the realized loss larger than the
+2.8%/3.2% thresholds, and a sharp V-shaped recovery can leave the bot
+in cash while buy-and-hold rebounds.
 
 ## Run it
 
